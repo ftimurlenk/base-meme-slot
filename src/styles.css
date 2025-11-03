@@ -1,0 +1,472 @@
+/* Reset and Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  background: linear-gradient(135deg, #0a0e27 0%, #151932 100%);
+  color: white;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* App Container */
+.app {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 20px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Header */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(0, 82, 255, 0.2);
+}
+
+.logo-section {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-mark {
+  width: 32px;
+  height: 32px;
+  background: linear-gradient(135deg, #0052FF 0%, #0080FF 100%);
+  border-radius: 50%;
+  box-shadow: 0 4px 12px rgba(0, 82, 255, 0.3);
+}
+
+.logo-text {
+  font-size: 24px;
+  font-weight: 700;
+  background: linear-gradient(135deg, #0052FF 0%, #00D4FF 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.username-chip {
+  background: rgba(0, 82, 255, 0.1);
+  border: 1px solid rgba(0, 82, 255, 0.3);
+  border-radius: 20px;
+  padding: 6px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #00D4FF;
+}
+
+/* Status Section */
+.status-section {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  padding: 16px;
+  background: rgba(0, 82, 255, 0.05);
+  border-radius: 12px;
+  border: 1px solid rgba(0, 82, 255, 0.2);
+}
+
+.status-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.status-label {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.status-value {
+  font-size: 18px;
+  font-weight: 700;
+  color: #00D4FF;
+}
+
+.status-value.streak {
+  color: #FFC107;
+}
+
+/* Game Container */
+.game-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 32px 0;
+}
+
+/* Slot Machine */
+.slot-machine-container {
+  position: relative;
+}
+
+.slot-machine {
+  display: flex;
+  gap: 16px;
+  background: rgba(0, 0, 0, 0.3);
+  padding: 24px;
+  border-radius: 16px;
+  border: 2px solid rgba(0, 82, 255, 0.3);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  position: relative;
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+.slot-machine.win-pulse {
+  animation: shake 0.5s ease-in-out;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0) translateZ(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-2px) translateZ(0); }
+  20%, 40%, 60%, 80% { transform: translateX(2px) translateZ(0); }
+}
+
+/* Reel Container */
+.reel-container {
+  position: relative;
+  width: 90px;
+}
+
+.reel-window {
+  width: 90px;
+  height: 210px; /* 3 rows × 70px */
+  overflow: hidden;
+  position: relative;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.4) 0%, rgba(0, 0, 0, 0.2) 50%, rgba(0, 0, 0, 0.4) 100%);
+  border-radius: 8px;
+  border: 1px solid rgba(0, 82, 255, 0.2);
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+/* Hotzone Overlay - Middle Row Highlight */
+.hotzone-overlay {
+  position: absolute;
+  top: 70px; /* Position at middle row */
+  left: -1px;
+  right: -1px;
+  height: 70px;
+  border: 2px solid #0052FF;
+  border-radius: 4px;
+  background: linear-gradient(90deg, 
+    rgba(0, 82, 255, 0.1) 0%, 
+    rgba(0, 82, 255, 0.2) 50%, 
+    rgba(0, 82, 255, 0.1) 100%);
+  box-shadow: 
+    inset 0 0 20px rgba(0, 82, 255, 0.3),
+    0 0 20px rgba(0, 82, 255, 0.2);
+  pointer-events: none;
+  z-index: 10;
+  animation: pulseGlow 2s ease-in-out infinite;
+}
+
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.8; }
+  50% { opacity: 1; }
+}
+
+.slot-machine.win-pulse .hotzone-overlay {
+  animation: winGlow 0.5s ease-in-out;
+  box-shadow: 
+    inset 0 0 30px rgba(0, 212, 255, 0.5),
+    0 0 30px rgba(0, 212, 255, 0.4);
+}
+
+@keyframes winGlow {
+  0%, 100% { 
+    box-shadow: 
+      inset 0 0 20px rgba(0, 82, 255, 0.3),
+      0 0 20px rgba(0, 82, 255, 0.2);
+  }
+  50% { 
+    box-shadow: 
+      inset 0 0 40px rgba(0, 212, 255, 0.6),
+      0 0 40px rgba(0, 212, 255, 0.5);
+  }
+}
+
+/* Reel Strip */
+.reel-strip {
+  display: flex;
+  flex-direction: column;
+  will-change: transform;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+/* Symbol Cell */
+.symbol-cell {
+  width: 90px;
+  height: 70px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+}
+
+.symbol-icon {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+.symbol-label {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Result Message */
+.result-message {
+  text-align: center;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.9);
+  animation: slideUp 0.3s ease-out;
+}
+
+.result-message.win {
+  background: linear-gradient(135deg, rgba(0, 82, 255, 0.2) 0%, rgba(0, 212, 255, 0.2) 100%);
+  border-color: rgba(0, 82, 255, 0.3);
+  color: #00D4FF;
+  font-weight: 600;
+  box-shadow: 0 4px 16px rgba(0, 82, 255, 0.2);
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Action Section */
+.action-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 60px;
+}
+
+/* Buttons */
+.btn {
+  padding: 14px 32px;
+  border: none;
+  border-radius: 32px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-spin {
+  background: linear-gradient(135deg, #0052FF 0%, #00D4FF 100%);
+  color: white;
+  box-shadow: 0 6px 24px rgba(0, 82, 255, 0.4);
+  min-width: 160px;
+}
+
+.btn-spin:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(0, 82, 255, 0.5);
+}
+
+.btn-spin:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn-checkin {
+  background: linear-gradient(135deg, #4CAF50 0%, #66BB6A 100%);
+  color: white;
+  box-shadow: 0 6px 24px rgba(76, 175, 80, 0.3);
+  min-width: 200px;
+}
+
+.btn-checkin:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(76, 175, 80, 0.4);
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 10px 20px;
+  font-size: 14px;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* No Spins Message */
+.no-spins-message {
+  text-align: center;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 14px;
+}
+
+/* Win Actions */
+.win-actions {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  animation: slideUp 0.5s ease-out;
+}
+
+/* Inventory Section */
+.inventory-section {
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 16px;
+  padding: 20px;
+  border: 1px solid rgba(0, 82, 255, 0.2);
+}
+
+.inventory-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  color: #00D4FF;
+}
+
+.inventory-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  gap: 12px;
+}
+
+.inventory-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  background: rgba(0, 82, 255, 0.1);
+  border-radius: 8px;
+  border: 1px solid rgba(0, 82, 255, 0.2);
+}
+
+.inventory-icon {
+  width: 32px;
+  height: 32px;
+}
+
+.inventory-details {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.inventory-label {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.inventory-count {
+  font-size: 14px;
+  color: #FFC107;
+  font-weight: 700;
+}
+
+.inventory-empty {
+  text-align: center;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 14px;
+}
+
+/* Mobile Responsive */
+@media (max-width: 480px) {
+  .app {
+    padding: 16px;
+    gap: 20px;
+  }
+
+  .header {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .status-section {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .slot-machine {
+    padding: 16px;
+    gap: 8px;
+  }
+
+  .reel-window {
+    width: 80px;
+  }
+
+  .symbol-cell {
+    width: 80px;
+  }
+
+  .btn {
+    font-size: 14px;
+    padding: 12px 24px;
+  }
+}
+
+/* Performance Optimizations */
+.reel-strip,
+.reel-window,
+.symbol-cell {
+  will-change: transform;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+/* Canvas for Confetti */
+.confetti-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1000;
+}
